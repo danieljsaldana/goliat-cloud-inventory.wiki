@@ -30,12 +30,14 @@ npm run test:site    # compila y ejecuta las pruebas de navegador de la web
 
 ## Despliegue
 
-El workflow [`pages.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/pages.yml) compila la web y la despliega en el entorno `github-pages`. Se ejecuta con los push a `main` que modifican la web o sus fuentes, o manualmente.
+El workflow reutilizable [`pages.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/pages.yml) prepara la web y la despliega en `github-pages` solo después de una CI correcta en `main`. Comprueba que la revisión sigue siendo la actual. Las pull requests nunca publican.
+
+La publicación ligera se solicita también tras cambios documentales para que un commit posterior no deje sin publicar un cambio anterior de la web. Las suites pesadas siguen dependiendo de los archivos afectados.
 
 Para activarlo en un fork:
 
 1. Ve a **Settings → Pages** y elige **GitHub Actions** como **Source**.
-2. Haz push a `main` o ejecuta el workflow manualmente.
+2. Haz push a `main`, o ejecuta manualmente **Goliat - CI** en `main`. La publicación manual también exige comprobaciones correctas; Pages no tiene una vía manual independiente que las evite.
 
 ## Compartir en redes sociales
 

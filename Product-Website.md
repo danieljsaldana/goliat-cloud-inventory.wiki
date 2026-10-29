@@ -30,12 +30,14 @@ npm run test:site    # builds and runs the website browser tests
 
 ## Deployment
 
-The [`pages.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/pages.yml) workflow builds the site and deploys it to the `github-pages` environment. It runs on pushes to `main` that change the site or its sources, or manually.
+The reusable [`pages.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/pages.yml) workflow prepares the site and deploys it to the `github-pages` environment only after successful CI on `main`. It checks that the revision is still current. Pull requests never publish.
+
+The lightweight publication is requested even after documentation-only changes so a newer commit cannot leave an earlier site change unpublished. Heavy test suites remain change-aware.
 
 To enable it in a fork:
 
 1. Go to **Settings → Pages** and set **Source** to **GitHub Actions**.
-2. Push to `main` or run the workflow manually.
+2. Push to `main`, or manually run **Goliat - CI** on `main`. Manual publication also requires successful checks; Pages has no separate manual bypass.
 
 ## Social sharing
 

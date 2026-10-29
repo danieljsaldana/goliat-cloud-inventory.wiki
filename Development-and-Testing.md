@@ -47,7 +47,11 @@ Tests mock the cloud SDKs and never perform a real Entra ID sign-in.
 
 ## Continuous integration
 
-[`dashboard-check.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/dashboard-check.yml) runs on every push and pull request: collector tests on Node 22, and unit, PostgreSQL 17 and browser tests on Node 24. It needs no secrets.
+[`dashboard-check.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/dashboard-check.yml) runs on pull requests and pushes to `main`, selecting suites from the complete diff. Documentation-only changes check formatting without PostgreSQL, browser tests or CodeQL. Code changes validate the affected dashboard, collector, site and infrastructure. Shared inputs also validate their consumers.
+
+The required **CI** check always reports a result and blocks merging when an applicable job fails or is cancelled. External workflow runs require maintainer approval; pull requests receive no deployment credentials and never deploy. CodeQL also runs weekly. Dependabot proposes updates without automatically merging them.
+
+To run all suites manually, select **Actions → Goliat - CI → Run workflow → main**. See [CONTRIBUTING.md](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/CONTRIBUTING.md) and the [workflow guide](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/WORKFLOWS.md).
 
 ## Regenerating assets
 

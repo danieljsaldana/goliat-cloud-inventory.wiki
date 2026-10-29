@@ -47,7 +47,11 @@ Las pruebas simulan los SDK de la nube y nunca hacen un login real con Entra ID.
 
 ## Integración continua
 
-[`dashboard-check.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/dashboard-check.yml) se ejecuta en cada push y pull request: pruebas del colector en Node 22, y pruebas unitarias, de PostgreSQL 17 y de navegador en Node 24. No necesita secretos.
+[`dashboard-check.yml`](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/workflows/dashboard-check.yml) se ejecuta en pull requests y pushes a `main`, seleccionando las suites a partir del diff completo. Los cambios solo de documentación comprueban formato, sin PostgreSQL, navegador ni CodeQL. Los cambios de código validan el panel, colector, web e infraestructura afectados. Los archivos compartidos también validan sus consumidores.
+
+El check obligatorio **CI** siempre informa del resultado y bloquea la integración si un job aplicable falla o se cancela. Las ejecuciones externas requieren aprobación del mantenedor; las pull requests no reciben credenciales de despliegue ni despliegan. CodeQL se ejecuta también semanalmente. Dependabot propone actualizaciones sin fusionarlas automáticamente.
+
+Para ejecutar todas las suites manualmente, selecciona **Actions → Goliat - CI → Run workflow → main**. Consulta [CONTRIBUTING.md](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/CONTRIBUTING.md) y la [guía de workflows](https://github.com/danieljsaldana/goliat-cloud-inventory/blob/main/.github/WORKFLOWS.md).
 
 ## Regenerar recursos
 
