@@ -1,0 +1,1 @@
+[Website / Web](https://danieljsaldana.github.io/goliat-cloud-inventory/) · [Repository / Repositorio](https://github.com/danieljsaldana/goliat-cloud-inventory) · [Report a vulnerability / Comunicar una vulnerabilidad](https://github.com/danieljsaldana/goliat-cloud-inventory/security/advisories/new) · MIT License / Licencia MIT
