@@ -47,9 +47,9 @@ Antes de enviar un token a Azure Resource Manager, FinOps valida origen, credenc
 
 Nunca se registran cuerpos, cookies, tokens, query strings ni SQL. Los errores externos solo conservan su tipo y código.
 
-## Aviso conocido
+## Aviso corregido
 
-`@azure/identity` 4.14 fija `@azure/msal-node` 6.x, afectado por [GHSA-xcx6-jx8p-x3h5](https://github.com/advisories/GHSA-xcx6-jx8p-x3h5) (flujo de código de autorización). Goliat solo usa credenciales de secreto de cliente e identidad administrada, así que nunca ejecuta el flujo afectado. La dependencia se actualizará cuando exista una versión compatible.
+La web y el colector usan ahora `@azure/identity` 4.14.1 con `@azure/msal-node` 7.1.2 corregido, resolviendo [GHSA-xcx6-jx8p-x3h5](https://github.com/advisories/GHSA-xcx6-jx8p-x3h5). Se han actualizado ambos lockfiles. Mantén actualizados los dos proyectos; una auditoría limpia no garantiza la ausencia de vulnerabilidades.
 
 ## Antes de pasar a producción
 

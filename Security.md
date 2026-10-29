@@ -47,9 +47,9 @@ Before sending a token to Azure Resource Manager, FinOps validates the origin, U
 
 Bodies, cookies, tokens, query strings and SQL are never logged. External errors keep only their type and code.
 
-## Known advisory
+## Resolved advisory
 
-`@azure/identity` 4.14 pins `@azure/msal-node` 6.x, which is affected by [GHSA-xcx6-jx8p-x3h5](https://github.com/advisories/GHSA-xcx6-jx8p-x3h5) (authorization-code flow). Goliat uses only client-secret and managed-identity credentials, so the affected flow is never used. The dependency will be upgraded when a compatible upstream version is released.
+The web and collector now use `@azure/identity` 4.14.1 with patched `@azure/msal-node` 7.1.2, resolving [GHSA-xcx6-jx8p-x3h5](https://github.com/advisories/GHSA-xcx6-jx8p-x3h5). Both dependency lockfiles have been updated. Keep both projects updated; a clean audit is not a guarantee that no vulnerabilities exist.
 
 ## Before going to production
 
