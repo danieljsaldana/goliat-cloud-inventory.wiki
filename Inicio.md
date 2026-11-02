@@ -1,6 +1,6 @@
-# Goliat - Cloud Inventory
+# Goliat Cloud Inventory · Wiki
 
-🇬🇧 [[English|Home]]
+[Portada bilingüe / Bilingual home](https://github.com/danieljsaldana/goliat-cloud-inventory/wiki/Home)
 
 Goliat es un **panel autoalojado de inventario y FinOps para Microsoft Azure**. Una Azure Function recoge los recursos de una o varias suscripciones mediante Azure Resource Graph y ARM y publica un único snapshot JSON en Blob Storage. Un backend Next.js lo importa en PostgreSQL. La interfaz, en español e inglés, ofrece **73 vistas en 12 grupos de servicios**, gráficas interactivas, búsqueda global, gestión de etiquetas, análisis de costes de Azure Cost Management y un panel de administración del colector.
 
